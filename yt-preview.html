@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Hapster preview</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{display:block;width:100%;height:100%;border:0}</style>
+</head>
+<body>
+<!-- 햅스터 앱 '들어보기'(아이폰) 전용: 주소의 v·list 를 받아 유튜브 퍼가기 하나만 띄운다. 값은 유튜브 id 꼴만 받는다. -->
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var ok = function (s) { return typeof s === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(s); };
+  var v = q.get('v'), list = q.get('list');
+  if (!ok(v)) return;
+  var src = 'https://www.youtube.com/embed/' + v + (ok(list) ? '?list=' + list : '');
+  var f = document.createElement('iframe');
+  f.src = src;
+  f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+  f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+  f.setAttribute('allowfullscreen', '');
+  f.title = 'YouTube';
+  document.body.appendChild(f);
+})();
+</script>
+</body>
+</html>
