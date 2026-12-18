@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- #1218 C-0060 3 — 링크 미리보기 그림(og-image.png 1200×630)을 굽는 판. 바탕 검정 · 새 로고 + 첫 줄 · 라임과 흰색만 · 사진 없음.
+     굽는 법: 크롬 헤드리스 --window-size=1200,630 --screenshot (이 파일을 tools/ 에서 연다 · 로고는 ../logo.png) -->
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0A0B0C}
+  .wrap{position:relative;width:1200px;height:630px;box-sizing:border-box;padding:0 96px;
+        display:flex;flex-direction:column;justify-content:center;align-items:center;gap:48px;text-align:center}
+  /* 가운데 정렬 — 카톡 작은 카드 · 스레드 등이 가운데 정사각(630×630)으로 자를 때도 로고와 두 줄이 다 남는다 */
+  .logo{width:330px;height:auto;display:block}
+  .tag{margin:0;font-family:"Noto Sans KR","Archivo",system-ui,sans-serif;word-break:keep-all;
+       font-size:70px;font-weight:900;line-height:1.2;letter-spacing:-.045em;color:#F1F3F4;
+       -webkit-text-stroke:1px currentColor;paint-order:stroke fill}
+  .tag .lime{color:#CCFF00}
+</style></head>
+<body><div class="wrap">
+  <img class="logo" src="../logo.png" alt="HAPSTER">
+  <p class="tag">듣던 음악은 그대로.<br><span class="lime">디제이만 얹힙니다.</span></p>
+</div></body></html>
