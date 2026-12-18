@@ -7,7 +7,12 @@
 #   ⚠️ 글자(HAPSTER RUN & RAVE)가 든 ★락업을 쓰지 않는다 — 16px 에서 글자가 ★뭉갠다(대표 지시).
 #   ⚠️ 점을 손으로 고치지 말 것. 로고가 바뀌면 그 SVG 에서 ★다시 복사한다.
 #
-# ★왜 ★배경을 깐다 — 라임(#CCFF00) 을 ★투명 위에 그대로 두면 ★밝은 탭에서 흰 바탕에 묻힌다
+# ★★2026-12-09 대표 지시(#1209-08) — ★라임 회오리 바탕 + ★검은 번개. 앱 아이콘(#1209-07)과 같은 얼굴이다.
+#   바탕 = tools/hapster-icon-swirl-bg-2048.png(바탕 정본 · 대표가 준 그림 그대로)를 그 크기로 줄여 꽉 깐다.
+#   번개 = 검정 #000000. 번개 좌표 · 여백 규칙(32 이하 5% · 그 위 14%)은 그대로다. 모서리는 깎지 않는다.
+#   옛 판(11-11 · 철칙 10): 진한 사각 #0D0D0D + 라임 #CCFF00 번개 — 아래 옛 이유 단락은 그 판의 것이다.
+#
+# (옛) ★왜 ★배경을 깐다 — 라임(#CCFF00) 을 ★투명 위에 그대로 두면 ★밝은 탭에서 흰 바탕에 묻힌다
 #   (대표: "배경 투명한 로고를 그대로 쓰면 어두운 탭에서 안 보인다" — 같은 문제의 양쪽이다).
 #   ⇒ ★진한 사각 타일 + 라임 심볼. 어두운 탭·밝은 탭 ★둘 다에서 읽힌다.
 #   ⚠️ 둥근 모서리를 주지 않는다 — 16px 에서 ★모서리를 깎으면 형태만 작아진다.
@@ -20,8 +25,13 @@ $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 
 $root = Split-Path -Parent $PSScriptRoot
-$BG   = [System.Drawing.ColorTranslator]::FromHtml('#0D0D0D')   # 앱 본 화면과 같은 계열의 진한 바탕
-$LIME = [System.Drawing.ColorTranslator]::FromHtml('#CCFF00')   # src/index.css brand-lime
+# ★#1209-08 바탕 = 회오리 그림 · 번개 = 검정. 옛 두 줄(철칙 10):
+#   $BG   = ...FromHtml('#0D0D0D')   # 앱 본 화면과 같은 계열의 진한 바탕
+#   $LIME = ...FromHtml('#CCFF00')   # src/index.css brand-lime
+$SWIRL = Join-Path $PSScriptRoot 'hapster-icon-swirl-bg-2048.png'
+if (-not (Test-Path $SWIRL)) { throw "회오리 바탕이 없다: $SWIRL" }
+$SWIRL_IMG = [System.Drawing.Image]::FromFile($SWIRL)
+$MARK = [System.Drawing.ColorTranslator]::FromHtml('#000000')
 # ★여백은 ★크기에 따라 다르다 — 16px 에서 14% 를 두면 마크가 ★8px 높이로 줄어 가는 대각선이 뭉갠다
 #   (실측: 16배 확대해서 봤더니 번개 꼬리가 ★덩어리로 뭉쳤다. 32 는 읽혔다).
 #   ⚠️ 큰 아이콘(앱 아이콘·애플 터치)은 ★여백이 있어야 보기 좋다 — 그래서 하나로 안 쓴다.
@@ -40,7 +50,13 @@ function New-Icon([int]$size) {
   $g = [System.Drawing.Graphics]::FromImage($bmp)
   $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
   $g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
-  $g.Clear($BG)
+  # ★#1209-08 회오리 그림을 그 크기로 줄여 꽉 깐다(옛: $g.Clear($BG))
+  $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+  $g.CompositingQuality = [System.Drawing.Drawing2D.CompositingQuality]::HighQuality
+  $ia = New-Object System.Drawing.Imaging.ImageAttributes
+  $ia.SetWrapMode([System.Drawing.Drawing2D.WrapMode]::TileFlipXY)   # 가장자리 번짐 막기
+  $g.DrawImage($SWIRL_IMG, (New-Object System.Drawing.Rectangle(0, 0, $size, $size)), 0, 0, $SWIRL_IMG.Width, $SWIRL_IMG.Height, [System.Drawing.GraphicsUnit]::Pixel, $ia)
+  $ia.Dispose()
 
   $inner = $size * (1 - 2 * (Get-Pad $size))
   $scale = [Math]::Min($inner / $VBW, $inner / $VBH)
@@ -54,7 +70,7 @@ function New-Icon([int]$size) {
       [float]($offX + [double]$xy[0] * $scale),
       [float]($offY + [double]$xy[1] * $scale))
   }
-  $brush = New-Object System.Drawing.SolidBrush($LIME)
+  $brush = New-Object System.Drawing.SolidBrush($MARK)   # ★#1209-08 검정(옛: $LIME)
   $g.FillPolygon($brush, [System.Drawing.PointF[]]$pts)
   $brush.Dispose(); $g.Dispose()
   return $bmp
