@@ -94,7 +94,7 @@ p{margin:0}
 }
 
 .mark{display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin-top:14px}
-.logo{width:clamp(104px,11vw,142px);max-width:100%;height:auto;display:block}
+.logo{width:clamp(146px,15.5vw,200px);max-width:100%;height:auto;display:block}   /* #1218 새 로고 1.560:1 — 옛 높이 유지(옛: clamp(104px,11vw,142px) · 1.105:1) */
 .mark span{font-family:var(--body);font-weight:700;font-size:clamp(11px,1.6vw,12.5px);
            letter-spacing:.22em;color:var(--mut)}
 .tag{word-break:var(--wb);margin-top:clamp(54px,8.4vw,112px);
@@ -335,7 +335,7 @@ footer{padding-block:26px;border-top:1px solid var(--line);font-size:12.5px;colo
                               rgba(10,11,12,.42) 68%, rgba(10,11,12,.82) 82%,
                               rgba(10,11,12,.97) 93%, #0A0B0C 100%)}
   .mark{margin-top:8px;gap:6px}
-  .logo{width:78px}
+  .logo{width:110px}                  /* #1218 새 로고 — 옛 높이 유지(옛: 78px) */
   .mark span{display:none}            /* 로고에 이미 영문이 있다 */
   .tag{margin-top:46vw;font-size:33px;line-height:1.2;
        -webkit-text-stroke:.7px currentColor}
